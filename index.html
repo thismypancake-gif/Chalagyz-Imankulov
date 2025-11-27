@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Школа имени Чалагыза Иманкулова</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Официальная страница школы имени Чалагыза Иманкулова" />
+  <!-- ШРИФТЫ (можешь убрать, если хочешь только системные) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-elevated: #0c111b;
+      --bg-soft: #111827;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-strong: #2563eb;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --danger: #f97373;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 22px 60px rgba(15, 23, 42, 0.9);
+      --max-width: 1120px;
+      --nav-height: 70px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 0% 0%, #1e293b 0, #020617 45%) fixed;
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Декоративный динамический фон */
+    .background-orbit {
+      position: fixed;
+      inset: -40vh -40vw;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.06) 0, transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(244, 114, 182, 0.08) 0, transparent 55%),
+        radial-gradient(circle at 15% 90%, rgba(52, 211, 153, 0.05) 0, transparent 50%);
+      transform-origin: center;
+      animation: orbit 38s linear infinite;
+    }
+
+    @keyframes orbit {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* ШАПКА / НАВИГАЦИЯ */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.7), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: var(--nav-height);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background:
+        conic-gradient(
+          from 220deg,
+          #22c55e,
+          #3b82f6,
+          #a855f7,
+          #f97316,
+          #22c55e
+        );
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 12px 30px rgba(15, 23, 42, 0.95);
+    }
+
+    .brand-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 0%, #e5e7eb 0, #020617 65%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-link {
+      position: relative;
+      padding-block: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--text-main);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.35);
+    }
+
+    .lang-btn {
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .lang-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-cta {
+      padding: 6px 14px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.18), rgba(15, 23, 42, 0.96));
+      cursor: pointer;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.95);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      border-color: rgba(248, 250, 252, 0.9);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.96);
+    }
+
+    .nav-cta-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #bbf7d0 0, #22c55e 45%, #166534 100%);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle-line {
+      width: 16px;
+      height: 1.7px;
+      border-radius: 999px;
+      background: var(--text-main);
+      position: relative;
+    }
+
+    .nav-toggle-line::before,
+    .nav-toggle-line::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 1.7px;
+      border-radius: 999px;
+      background: var(--text-main);
+    }
+
+    .nav-toggle-line::before {
+      top: -5px;
+    }
+
+    .nav-toggle-line::after {
+      top: 5px;
+    }
+
+    /* HERO */
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 18px 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-top: 18px;
+      margin-bottom: 40px;
+    }
+
+    .hero-left {
+      padding: 24px 22px 22px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(circle at 100% 0%, rgba(244, 114, 182, 0.14), transparent 60%),
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .hero-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #bbf7d0 0, #4ade80 60%, #15803d 100%);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 32px);
+      line-height: 1.25;
+      margin: 0 0 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #93c5fd, #e5e7eb);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.5);
+    }
+
+    .hero-meta-badge {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 10px 18px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: radial-gradient(circle at 0 0, #e5e7eb, #bfdbfe 18%, #3b82f6 70%, #1d4ed8 100%);
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.96);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.98);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 9px 15px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background var(--transition-fast), color var(--transition-fast), border var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      border-color: rgba(248, 250, 252, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .hero-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      padding-top: 14px;
+    }
+
+    .hero-stat {
+      min-width: 110px;
+    }
+
+    .hero-stat-value {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-right {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background:
+        radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.22), transparent 58%),
+        radial-gradient(circle at 100% 0, rgba(180, 83, 9, 0.22), transparent 60%),
+        linear-gradient(to bottom right, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.94));
+      padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-card {
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      padding: 14px 13px 12px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-main-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-main-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      margin-top: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.9);
+    }
+
+    .timeline-text strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .hero-card-side {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.16), rgba(15, 23, 42, 0.98));
+      padding: 9px 9px 9px;
+      font-size: 11px;
+    }
+
+    .hero-card-side-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .hero-card-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: -40%;
+      opacity: 0.22;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(248, 250, 252, 0.4) 0, transparent 55%),
+        radial-gradient(circle at 85% 50%, rgba(251, 191, 36, 0.8) 0, transparent 50%),
+        radial-gradient(circle at 10% 80%, rgba(59, 130, 246, 0.8) 0, transparent 55%);
+      filter: blur(18px);
+      animation: hero-orbit 30s linear infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes hero-orbit {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-6%, 4%, 0) scale(1.04); }
+      100% { transform: translate3d(4%, -6%, 0) scale(1); }
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-footer-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hero-footer-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.96);
+    }
+
+    /* ОБЩИЕ СЕКЦИИ */
+
+    section {
+      margin-bottom: 38px;
+      scroll-margin-top: calc(var(--nav-height) + 24px);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title-block {
+      max-width: 520px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 0 0 6px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .section-tools {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 16px 15px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      margin: 0 0 4px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    /* О ШКОЛЕ */
+
+    .about-grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 9px 9px 8px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* НОВОСТИ */
+
+    .news-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .news-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .news-title {
+      font-size: 13px;
+      margin: 0 0 4px;
+    }
+
+    .news-footer {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    /* РАСПИСАНИЕ */
+
+    .schedule-layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .schedule-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .schedule-tab {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 12px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .schedule-tab.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .schedule-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .schedule-table-wrapper {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    table.schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.schedule-table th,
+    table.schedule-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.schedule-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.98);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    table.schedule-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* КАЛЕНДАРЬ */
+
+    .events-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .event-item {
+      padding: 9px 9px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.98);
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .event-date {
+      min-width: 56px;
+      text-align: center;
+      border-radius: 10px;
+      padding: 7px 4px;
+      background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.16), rgba(15, 23, 42, 1));
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .event-date-day {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .event-date-month {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .event-body-title {
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .event-body-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .event-body-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .event-tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 1);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .mini-calendar {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 10px;
+      font-size: 11px;
+    }
+
+    .mini-cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .mini-cal-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .mini-cal-cell {
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    .mini-cal-cell.is-event {
+      background: rgba(59, 130, 246, 0.2);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .mini-cal-cell.is-today {
+      border: 1px solid rgba(248, 250, 252, 0.9);
+    }
+
+    .mini-cal-weekday {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    /* ГАЛЕРЕЯ */
+
+    .gallery-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #020617;
+      cursor: pointer;
+      min-height: 130px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 0.3s ease-out, filter 0.3s ease-out;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 9px;
+      font-size: 11px;
+      color: #e5e7eb;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.28s ease-out, transform 0.28s ease-out;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.2) contrast(1.05);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      padding: 16px;
+    }
+
+    .lightbox-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #020617;
+      max-height: min(80vh, 600px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-meta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .lightbox-close {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    /* КОНТАКТЫ / ФУТЕР */
+
+    .contacts-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .contact-item {
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 13px;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.6);
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* BACK TO TOP */
+
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      z-index: 60;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.96);
+    }
+
+    .to-top.is-visible {
+      display: flex;
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ADAPTIVE */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+      .about-grid,
+      .schedule-layout,
+      .events-grid,
+      .contacts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .nav-menu-open .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: var(--nav-height);
+        padding: 10px 18px 12px;
+        background: rgba(15, 23, 42, 0.98);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.7);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding-inline: 14px;
+      }
+      .news-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <div class="background-orbit"></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">
+          <div class="brand-mark-inner">Ш</div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" data-i18n="school.shortName">
+            Школа им. Ч. Иманкулова
+          </div>
+          <div class="brand-subtitle" data-i18n="school.city">
+            Бишкек, общеобразовательная школа
+          </div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link is-active" data-scroll="#about" data-i18n="nav.about">О школе</a>
+        <a class="nav-link" data-scroll="#news" data-i18n="nav.news">Новости</a>
+        <a class="nav-link" data-scroll="#schedule" data-i18n="nav.schedule">Расписание</a>
+        <a class="nav-link" data-scroll="#events" data-i18n="nav.events">Календарь</a>
+        <a class="nav-link" data-scroll="#gallery" data-i18n="nav.gallery">Фото</a>
+        <a class="nav-link" data-scroll="#contacts" data-i18n="nav.contacts">Контакты</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switcher" aria-label="Language switcher">
+          <button class="lang-btn is-active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="ky">KG</button>
+        </div>
+        <button class="nav-cta" data-scroll="#contacts">
+          <span class="nav-cta-dot"></span>
+          <span data-i18n="nav.cta">Связаться со школой</span>
+        </button>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left reveal">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          <span data-i18n="hero.pill">Чалагыз Иманкулов атындагы мектеп</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero.title">
+          <span>Школа имени Чалагыза Иманкулова</span> — пространство роста и уважения к традициям.
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Мы соединяем классическое школьное образование, современные подходы к обучению и глубокое внимание к каждому ученику.
+        </p>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-badge" data-i18n="hero.meta1.label">Ученики</span>
+            <span data-i18n="hero.meta1.value">400+ школьников</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-badge" data-i18n="hero.meta2.label">Педагоги</span>
+            <span data-i18n="hero.meta2.value">Опытные учителя-предметники</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-badge" data-i18n="hero.meta3.label">Приоритет</span>
+            <span data-i18n="hero.meta3.value">Безопасная и поддерживающая среда</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" data-scroll="#news">
+            <span data-i18n="hero.primary">Последние новости</span>
+          </button>
+          <button class="btn-ghost" data-scroll="#events">
+            <span data-i18n="hero.secondary">Ближайшие события</span>
+          </button>
+        </div>
+
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <div class="hero-stat-value">1–11</div>
+            <div class="hero-stat-label" data-i18n="hero.stat1">Классы полного цикла обучения</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">15+</div>
+            <div class="hero-stat-label" data-i18n="hero.stat2">Лет успешной работы</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value">3</div>
+            <div class="hero-stat-label" data-i18n="hero.stat3">Основных направления развития</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right reveal">
+        <div class="hero-orbit"></div>
+        <div class="hero-label" data-i18n="hero.side.label">Сегодня в школе</div>
+        <div class="hero-card">
+          <div>
+            <div class="hero-card-main-title" data-i18n="hero.side.title">
+              День открытых дверей для родителей
+            </div>
+            <div class="hero-card-main-sub" data-i18n="hero.side.subtitle">
+              Ознакомительные встречи с администрацией и учителями, экскурсия по школе.
+            </div>
+            <div class="hero-timeline" id="hero-timeline"></div>
+          </div>
+          <div class="hero-card-side">
+            <div class="hero-card-side-title" data-i18n="hero.side.infoTitle">
+              Ближайшее событие
+            </div>
+            <div class="hero-card-main-sub" data-i18n="hero.side.infoText">
+              Посмотрите календарь, чтобы не пропустить важные школьные мероприятия.
+            </div>
+            <div class="hero-card-pill">
+              <span data-i18n="hero.side.pill">Календарь мероприятий</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <div class="hero-footer-badges">
+            <div class="hero-footer-badge" data-i18n="hero.side.badge1">
+              Профильные кружки и секции
+            </div>
+            <div class="hero-footer-badge" data-i18n="hero.side.badge2">
+              Поддержка родителей и учеников
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- О ШКОЛЕ -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-title-block">
+          <div class="section-kicker" data-i18n="about.kicker">О школе</div>
+          <h2 class="section-title" data-i18n="about.title">
+            Традиции, внимание к каждому ребенку и современный подход к обучению
+          </h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">
+            Школа имени Чалагыза Иманкулова — это образовательное пространство, где ученики получают фундаментальные знания,
+            развивают критическое мышление и учатся уважать культуру и историю своей страны.
+          </p>
+        </div>
+        <div class="section-tools">
+          <div data-i18n="about.highlight">
+            Основной акцент — безопасная атмосфера, сильные предметники и открытый диалог с родителями.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid about-grid">
+        <article class="card reveal">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="about.missionTitle">
+                Миссия школы
+              </h3>
+              <div class="card-meta" data-i18n="about.missionMeta">
+                Задача педагогического коллектива
+              </div>
+            </div>
+            <span class="pill" data-i18n="about.missionPill">Образование и воспитание</span>
+          </div>
+          <div class="card-body">
+            <p data-i18n="about.missionText1">
+              Мы стремимся к тому, чтобы каждый ученик чувствовал себя в школе в безопасности, видел перспективы развития
+              и понимал, что его успех — общая задача учителей, родителей и администрации.
+            </p>
+            <p data-i18n="about.missionText2">
+              Учебный процесс строится на сочетании классической программы и современных методик: проектная работа, исследовательские задания,
+              использование цифровых ресурсов при сохранении живого общения в классе.
+            </p>
+          </div>
+        </article>
+
+        <aside class="reveal">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="about.stat1Label">Ученики</div>
+              <div class="stat-value" data-i18n="about.stat1Value">400+</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="about.stat2Label">Учителя</div>
+              <div class="stat-value" data-i18n="about.stat2Value">30+</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="about.stat3Label">Кружки</div>
+              <div class="stat-value" data-i18n="about.stat3Value">10+</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="about.stat4Label">Профили</div>
+              <div class="stat-value" data-i18n="about.stat4Value">Гуманитарный, естественно-научный</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="about.stat5Label">Традиции</div>
+              <div class="stat-value" data-i18n="about.stat5Value">Праздники, конкурсы, олимпиады</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" data-i18n="about.stat6Label">Партнеры</div>
+              <div class="stat-value" data-i18n="about.stat6Value">Колледжи и вузы города</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- НОВОСТИ -->
+    <section id="news">
+      <div class="section-header">
+        <div class="section-title-block">
+          <div class="section-kicker" data-i18n="news.kicker">Новости</div>
+          <h2 class="section-title" data-i18n="news.title">
+            Последние новости школьной жизни
+          </h2>
+          <p class="section-subtitle" data-i18n="news.subtitle">
+            Здесь мы публикуем объявления для родителей и учеников, рассказываем о прошедших мероприятиях и достижениях школьников.
+          </p>
+        </div>
+        <div class="section-tools">
+          <div data-i18n="news.note">
+            Для добавления новостей в этой статической версии отредактируйте блок данных в JavaScript.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid news-grid" id="news-list">
+        <!-- Новости будут подставлены из JS -->
+      </div>
+    </section>
+
+    <!-- РАСПИСАНИЕ -->
+    <section id="schedule">
+      <div class="section-header">
+        <div class="section-title-block">
+          <div class="section-kicker" data-i18n="schedule.kicker">Расписание</div>
+          <h2 class="section-title" data-i18n="schedule.title">
+            Пример расписания уроков
+          </h2>
+          <p class="section-subtitle" data-i18n="schedule.subtitle">
+            В полноценной системе администратор сможет обновлять расписание через панель.
+            В статичной версии вы можете редактировать данные в JavaScript, чтобы отразить реальное расписание.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid schedule-layout">
+        <div class="reveal">
+          <div class="schedule-tabs" id="schedule-tabs">
+            <button class="schedule-tab is-active" data-track="middle" data-i18n="schedule.tabMiddle">
+              Средние классы
+            </button>
+            <button class="schedule-tab" data-track="senior" data-i18n="schedule.tabSenior">
+              Старшие классы
+            </button>
+          </div>
+          <p class="schedule-note" data-i18n="schedule.note">
+            Ниже приведён пример расписания для одного параллели. В боевой версии можно сделать отдельные таблицы для каждого класса.
+          </p>
+          <ul class="card-body" style="padding-left: 16px;">
+            <li data-i18n="schedule.point1">Соблюдение санитарных норм по длительности уроков и перемен.</li>
+            <li data-i18n="schedule.point2">Равномерное распределение сложных предметов в течение недели.</li>
+            <li data-i18n="schedule.point3">Поддержка кружков и дополнительных занятий после основных уроков.</li>
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <div class="schedule-table-wrapper">
+            <table class="schedule-table" id="schedule-table">
+              <!-- Строки таблицы подставляются из JS -->
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАЛЕНДАРЬ СОБЫТИЙ -->
+    <section id="events">
+      <div class="section-header">
+        <div class="section-title-block">
+          <div class="section-kicker" data-i18n="events.kicker">Календарь</div>
+          <h2 class="section-title" data-i18n="events.title">
+            Ближайшие школьные мероприятия
+          </h2>
+          <p class="section-subtitle" data-i18n="events.subtitle">
+            Календарь помогает родителям и ученикам заранее планировать участие в школьной жизни: праздники, собрания, конкурсы и каникулы.
+          </p>
+        </div>
+        <div class="section-tools">
+          <div data-i18n="events.note">
+            В продвинутой версии можно подключить интеграцию с Google Calendar или специализированным плагином.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid events-grid">
+        <div class="reveal">
+          <div id="events-list">
+            <!-- События из JS -->
+          </div>
+        </div>
+        <aside class="reveal">
+          <div class="mini-calendar" id="mini-calendar">
+            <!-- Мини-календарь из JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery">
+      <div class="section-header">
+        <div class="section-title-block">
+          <div class="section-kicker" data-i18n="gallery.kicker">Фотоальбом</div>
+          <h2 class="section-title" data-i18n="gallery.title">
+            Моменты школьной жизни
+          </h2>
+          <p class="section-subtitle" data-i18n="gallery.subtitle">
+            Фотографии с мероприятий, праздников и учебного процесса. В реальном проекте сюда можно подключить галерею
+            с загрузкой через админ-панель.
+          </p>
+        </div>
+        <div class="section-tools">
+          <div data-i18n="gallery.note">
+            Сейчас используются примерные изображения. Замените ссылки в JS-данных на свои фотографии.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gallery-grid" id="gallery-grid">
+        <!-- Галерея из JS -->
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts">
+      <div class="section-header">
+        <div class="section-title-block">
+          <div class="section-kicker" data-i18n="contacts.kicker">Контакты</div>
+          <h2 class="section-title" data-i18n="contacts.title">
+            Как с нами связаться
+          </h2>
+          <p class="section-subtitle" data-i18n="contacts.subtitle">
+            Если у вас есть вопросы по приёму, обучению или школьной жизни, вы можете обратиться в приёмную или к администрации.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid contacts-grid">
+        <div class="card reveal">
+          <div class="contact-item">
+            <div class="contact-label" data-i18n="contacts.addressLabel">Адрес</div>
+            <div class="contact-value" data-i18n="contacts.address">
+              г. Бишкек, ул. Примерная, 10
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label" data-i18n="contacts.phoneLabel">Телефон</div>
+            <div class="contact-value" data-i18n="contacts.phone">
+              +996 (000) 00-00-00
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label" data-i18n="contacts.emailLabel">Электронная почта</div>
+            <div class="contact-value">
+              <a href="mailto:school@example.kg" data-i18n="contacts.email">school@example.kg</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label" data-i18n="contacts.hoursLabel">Часы работы</div>
+            <div class="contact-value" data-i18n="contacts.hours">
+              Пн–Пт: 08:00–18:00
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="contacts.mapTitle">Ориентир</h3>
+              <div class="card-meta" data-i18n="contacts.mapMeta">
+                Школа расположена в шаговой доступности от жилых кварталов и остановок общественного транспорта.
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p data-i18n="contacts.mapText">
+              Здесь можно встроить карту (например, через Google Maps или 2ГИС), чтобы родителям было удобнее ориентироваться.
+              В статичной версии оставляем текстовое описание и контакты.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div data-i18n="footer.left">
+          © <span id="footer-year"></span> Школа имени Чалагыза Иманкулова. Все права защищены.
+        </div>
+        <div class="footer-links">
+          <span data-i18n="footer.privacy">Политика конфиденциальности</span>
+          <span>·</span>
+          <span data-i18n="footer.developer">Статическая версия для демонстрации структуры сайта.</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <button class="to-top" id="to-top" aria-label="К началу страницы">↑</button>
+
+  <!-- LIGHTBOX ДЛЯ ФОТО -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <div class="lightbox-inner">
+      <div class="lightbox-frame">
+        <img src="" alt="" id="lightbox-img" />
+      </div>
+      <div class="lightbox-meta">
+        <div id="lightbox-caption"></div>
+        <button class="lightbox-close" id="lightbox-close" data-i18n="gallery.close">
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --------------------------
+  // ДАННЫЕ (редактируешь здесь)
+  // --------------------------
+
+  const data = {
+    news: [
+      {
+        date: "2025-02-15",
+        title: {
+          ru: "Итоговая школьная олимпиада по математике",
+          ky: "Мектептик акыркы математика олимпиадасы"
+        },
+        excerpt: {
+          ru: "Ученики 7–11 классов приняли участие в олимпиаде по математике. Победители представят школу на городском туре.",
+          ky: "7–11-класстардын окуучулары математика боюнча олимпиадага катышты. Жеңүүчүлөр мектепти шаардык турда көрсөтүшөт."
+        },
+        category: {
+          ru: "Олимпиады",
+          ky: "Олимпиадалар"
+        }
+      },
+      {
+        date: "2025-02-10",
+        title: {
+          ru: "День открытых дверей для родителей будущих первоклассников",
+          ky: "Келечектеги биринчи класстын ата-энелерине ачык эшик күнү"
+        },
+        excerpt: {
+          ru: "Администрация рассказала о приёме, программе обучения и адаптации детей к школе.",
+          ky: "Администрация кабыл алуу, окуу программасы жана балдардын мектепке көнүүсү тууралуу айтып берди."
+        },
+        category: {
+          ru: "Родителям",
+          ky: "Ата-энелерге"
+        }
+      },
+      {
+        date: "2025-01-28",
+        title: {
+          ru: "Зимний спортивный фестиваль",
+          ky: "Кышкы спорт фестивалы"
+        },
+        excerpt: {
+          ru: "Состоялись соревнования по эстафете, мини-футболу и зимним забавам. Все классы участвовали в командных играх.",
+          ky: "Эстафета, мини-футбол жана кышкы оюндар боюнча мелдештер болуп өттү. Бардык класстар команда болуп катышты."
+        },
+        category: {
+          ru: "Спорт",
+          ky: "Спорт"
+        }
+      }
+    ],
+    schedule: {
+      middle: {
+        ru: {
+          days: ["Время", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница"],
+          rows: [
+            ["08:00–08:45", "Математика", "Русский язык", "История", "Кыргызский язык", "Информатика"],
+            ["08:55–09:40", "Литература", "Математика", "Биология", "География", "Русский язык"],
+            ["10:00–10:45", "Английский язык", "Физика", "Математика", "История", "Кыргызский язык"],
+            ["10:55–11:40", "Физкультура", "Обществознание", "Химия", "Английский язык", "Физкультура"]
+          ]
+        },
+        ky: {
+          days: ["Убакыт", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума"],
+          rows: [
+            ["08:00–08:45", "Математика", "Орус тили", "Тарых", "Кыргыз тили", "Информатика"],
+            ["08:55–09:40", "Адабият", "Математика", "Биология", "География", "Орус тили"],
+            ["10:00–10:45", "Англис тили", "Физика", "Математика", "Тарых", "Кыргыз тили"],
+            ["10:55–11:40", "Дене тарбия", "Коом таануу", "Химия", "Англис тили", "Дене тарбия"]
+          ]
+        }
+      },
+      senior: {
+        ru: {
+          days: ["Время", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница"],
+          rows: [
+            ["08:00–08:45", "Алгебра", "Физика", "Литература", "Обществознание", "Профильный предмет"],
+            ["08:55–09:40", "Геометрия", "История", "Кыргызский язык", "Химия", "Математика"],
+            ["10:00–10:45", "Английский язык", "Алгебра", "Физика", "Русский язык", "География"],
+            ["10:55–11:40", "Информатика", "Профильный предмет", "Биология", "Английский язык", "Классный час"]
+          ]
+        },
+        ky: {
+          days: ["Убакыт", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума"],
+          rows: [
+            ["08:00–08:45", "Алгебра", "Физика", "Адабият", "Коом таануу", "Профильдик предмет"],
+            ["08:55–09:40", "Геометрия", "Тарых", "Кыргыз тили", "Химия", "Математика"],
+            ["10:00–10:45", "Англис тили", "Алгебра", "Физика", "Орус тили", "География"],
+            ["10:55–11:40", "Информатика", "Профильдик предмет", "Биология", "Англис тили", "Сынып сааты"]
+          ]
+        }
+      }
+    },
+    events: [
+      {
+        date: "2025-03-01",
+        title: {
+          ru: "Праздник Нооруз",
+          ky: "Нооруз майрамы"
+        },
+        meta: {
+          ru: "Школьный концерт, национальные игры и ярмарка.",
+          ky: "Мектептик концерт, улуттук оюндар жана жармаңке."
+        },
+        tags: {
+          ru: ["Праздник", "Традиции"],
+          ky: ["Майрам", "Салттар"]
+        }
+      },
+      {
+        date: "2025-03-15",
+        title: {
+          ru: "Родительское собрание (5–9 классы)",
+          ky: "Ата-энелер жыйыны (5–9-класстар)"
+        },
+        meta: {
+          ru: "Итоги четверти, вопросы успеваемости и дисциплины.",
+          ky: "Чейрек жыйынтыгы, үлгүрүү жана тартип суроолору."
+        },
+        tags: {
+          ru: ["Родителям"],
+          ky: ["Ата-энелерге"]
+        }
+      },
+      {
+        date: "2025-03-25",
+        title: {
+          ru: "Весенние каникулы",
+          ky: "Жазгы каникул"
+        },
+        meta: {
+          ru: "Период отдыха для всех классов.",
+          ky: "Бардык класстар үчүн эс алуу мезгили."
+        },
+        tags: {
+          ru: ["Каникулы"],
+          ky: ["Каникул"]
+        }
+      }
+    ],
+    gallery: [
+      {
+        src: "https://placehold.co/600x400?text=School+1",
+        caption: {
+          ru: "Линейка 1 сентября",
+          ky: "1-сентябрдагы салтанаттуу сап"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+2",
+        caption: {
+          ru: "Занятие в компьютерном классе",
+          ky: "Компьютер бөлмөсүндөгү сабак"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+3",
+        caption: {
+          ru: "Спортивные соревнования",
+          ky: "Спорттук мелдештер"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+4",
+        caption: {
+          ru: "Проектная работа учеников",
+          ky: "Окуучулардын долбоордук иши"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+5",
+        caption: {
+          ru: "Библиотека школы",
+          ky: "Мектеп китепканасы"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+6",
+        caption: {
+          ru: "Кружок робототехники",
+          ky: "Робототехника кружогу"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+7",
+        caption: {
+          ru: "Творческий концерт",
+          ky: "Чыгармачыл концерт"
+        }
+      },
+      {
+        src: "https://placehold.co/600x400?text=School+8",
+        caption: {
+          ru: "Участие в городском конкурсе",
+          ky: "Шаардык конкурста катышуу"
+        }
+      }
+    ]
+  };
+
+  // --------------------------
+  // ПЕРЕВОДЫ UI (data-i18n)
+  // --------------------------
+
+  const translations = {
+    ru: {
+      "school.shortName": "Школа им. Ч. Иманкулова",
+      "school.city": "Бишкек, общеобразовательная школа",
+      "nav.about": "О школе",
+      "nav.news": "Новости",
+      "nav.schedule": "Расписание",
+      "nav.events": "Календарь",
+      "nav.gallery": "Фото",
+      "nav.contacts": "Контакты",
+      "nav.cta": "Связаться со школой",
+
+      "hero.pill": "Чалагыз Иманкулов атындагы мектеп",
+      "hero.title": "Школа имени Чалагыза Иманкулова — пространство роста и уважения к традициям.",
+      "hero.subtitle": "Мы соединяем классическое школьное образование, современные подходы к обучению и глубокое внимание к каждому ученику.",
+      "hero.meta1.label": "Ученики",
+      "hero.meta1.value": "400+ школьников",
+      "hero.meta2.label": "Педагоги",
+      "hero.meta2.value": "Опытные учителя-предметники",
+      "hero.meta3.label": "Приоритет",
+      "hero.meta3.value": "Безопасная и поддерживающая среда",
+      "hero.primary": "Последние новости",
+      "hero.secondary": "Ближайшие события",
+      "hero.stat1": "Классы полного цикла обучения",
+      "hero.stat2": "Лет успешной работы",
+      "hero.stat3": "Основных направления развития",
+      "hero.side.label": "Сегодня в школе",
+      "hero.side.title": "День открытых дверей для родителей",
+      "hero.side.subtitle": "Ознакомительные встречи с администрацией и учителями, экскурсия по школе.",
+      "hero.side.infoTitle": "Ближайшее событие",
+      "hero.side.infoText": "Посмотрите календарь, чтобы не пропустить важные школьные мероприятия.",
+      "hero.side.pill": "Календарь мероприятий",
+      "hero.side.badge1": "Профильные кружки и секции",
+      "hero.side.badge2": "Поддержка родителей и учеников",
+
+      "about.kicker": "О школе",
+      "about.title": "Традиции, внимание к каждому ребенку и современный подход к обучению",
+      "about.subtitle": "Школа имени Чалагыза Иманкулова — это образовательное пространство, где ученики получают фундаментальные знания, развивают критическое мышление и учатся уважать культуру и историю своей страны.",
+      "about.highlight": "Основной акцент — безопасная атмосфера, сильные предметники и открытый диалог с родителями.",
+      "about.missionTitle": "Миссия школы",
+      "about.missionMeta": "Задача педагогического коллектива",
+      "about.missionPill": "Образование и воспитание",
+      "about.missionText1": "Мы стремимся к тому, чтобы каждый ученик чувствовал себя в школе в безопасности, видел перспективы развития и понимал, что его успех — общая задача учителей, родителей и администрации.",
+      "about.missionText2": "Учебный процесс строится на сочетании классической программы и современных методик: проектная работа, исследовательские задания, использование цифровых ресурсов при сохранении живого общения в классе.",
+      "about.stat1Label": "Ученики",
+      "about.stat1Value": "400+",
+      "about.stat2Label": "Учителя",
+      "about.stat2Value": "30+",
+      "about.stat3Label": "Кружки",
+      "about.stat3Value": "10+",
+      "about.stat4Label": "Профили",
+      "about.stat4Value": "Гуманитарный, естественно-научный",
+      "about.stat5Label": "Традиции",
+      "about.stat5Value": "Праздники, конкурсы, олимпиады",
+      "about.stat6Label": "Партнеры",
+      "about.stat6Value": "Колледжи и вузы города",
+
+      "news.kicker": "Новости",
+      "news.title": "Последние новости школьной жизни",
+      "news.subtitle": "Здесь мы публикуем объявления для родителей и учеников, рассказываем о прошедших мероприятиях и достижениях школьников.",
+      "news.note": "Для добавления новостей в этой статической версии отредактируйте блок данных в JavaScript.",
+
+      "schedule.kicker": "Расписание",
+      "schedule.title": "Пример расписания уроков",
+      "schedule.subtitle": "В полноценной системе администратор сможет обновлять расписание через панель. В статичной версии вы можете редактировать данные в JavaScript, чтобы отразить реальное расписание.",
+      "schedule.tabMiddle": "Средние классы",
+      "schedule.tabSenior": "Старшие классы",
+      "schedule.note": "Ниже приведён пример расписания для одной параллели. В боевой версии можно сделать отдельные таблицы для каждого класса.",
+      "schedule.point1": "Соблюдение санитарных норм по длительности уроков и перемен.",
+      "schedule.point2": "Равномерное распределение сложных предметов в течение недели.",
+      "schedule.point3": "Поддержка кружков и дополнительных занятий после основных уроков.",
+
+      "events.kicker": "Календарь",
+      "events.title": "Ближайшие школьные мероприятия",
+      "events.subtitle": "Календарь помогает родителям и ученикам заранее планировать участие в школьной жизни: праздники, собрания, конкурсы и каникулы.",
+      "events.note": "В продвинутой версии можно подключить интеграцию с Google Calendar или специализированным плагином.",
+
+      "gallery.kicker": "Фотоальбом",
+      "gallery.title": "Моменты школьной жизни",
+      "gallery.subtitle": "Фотографии с мероприятий, праздников и учебного процесса. В реальном проекте сюда можно подключить галерею с загрузкой через админ-панель.",
+      "gallery.note": "Сейчас используются примерные изображения. Замените ссылки в JS-данных на свои фотографии.",
+      "gallery.close": "Закрыть",
+
+      "contacts.kicker": "Контакты",
+      "contacts.title": "Как с нами связаться",
+      "contacts.subtitle": "Если у вас есть вопросы по приёму, обучению или школьной жизни, вы можете обратиться в приёмную или к администрации.",
+      "contacts.addressLabel": "Адрес",
+      "contacts.address": "г. Бишкек, ул. Примерная, 10",
+      "contacts.phoneLabel": "Телефон",
+      "contacts.phone": "+996 (000) 00-00-00",
+      "contacts.emailLabel": "Электронная почта",
+      "contacts.email": "school@example.kg",
+      "contacts.hoursLabel": "Часы работы",
+      "contacts.hours": "Пн–Пт: 08:00–18:00",
+      "contacts.mapTitle": "Ориентир",
+      "contacts.mapMeta": "Школа расположена в шаговой доступности от жилых кварталов и остановок общественного транспорта.",
+      "contacts.mapText": "Здесь можно встроить карту (например, через Google Maps или 2ГИС), чтобы родителям было удобнее ориентироваться. В статичной версии оставляем текстовое описание и контакты.",
+
+      "footer.left": "© {year} Школа имени Чалагыза Иманкулова. Все права защищены.",
+      "footer.privacy": "Политика конфиденциальности",
+      "footer.developer": "Статическая версия для демонстрации структуры сайта."
+    },
+    ky: {
+      "school.shortName": "Чалагыз Иманкулов атындагы мектеп",
+      "school.city": "Бишкек, жалпы билим берүүчү мектеп",
+      "nav.about": "Мектеп тууралуу",
+      "nav.news": "Жаңылыктар",
+      "nav.schedule": "Расписание",
+      "nav.events": "Календарь",
+      "nav.gallery": "Сүрөттөр",
+      "nav.contacts": "Байланыш",
+      "nav.cta": "Мектеп менен байланышыңыз",
+
+      "hero.pill": "Чалагыз Иманкулов атындагы мектеп",
+      "hero.title": "Чалагыз Иманкулов атындагы мектеп — өсүү жана салтты урматтоо үчүн мейкиндик.",
+      "hero.subtitle": "Биз классикалык окуу программасын, заманбап методдорду жана ар бир окуучуга өзүнчө көңүл бурууну айкалыштырабыз.",
+      "hero.meta1.label": "Окуучулар",
+      "hero.meta1.value": "400+ окуучу",
+      "hero.meta2.label": "Мугалимдер",
+      "hero.meta2.value": "Тажрыйбалуу предмет мугалимдери",
+      "hero.meta3.label": "Приоритет",
+      "hero.meta3.value": "Коопсуз жана колдоочу чөйрө",
+      "hero.primary": "Соңку жаңылыктар",
+      "hero.secondary": "Жакынкы иш-чаралар",
+      "hero.stat1": "1–11-класстар, толук цикл",
+      "hero.stat2": "Ийгиликтүү иштеген жылдар",
+      "hero.stat3": "Негизги 3 багыт",
+      "hero.side.label": "Бүгүн мектепте",
+      "hero.side.title": "Ата-энелер үчүн ачык эшик күнү",
+      "hero.side.subtitle": "Администрация жана мугалимдер менен таанышуу, мектеп боюнча экскурсия.",
+      "hero.side.infoTitle": "Жакынкы иш-чара",
+      "hero.side.infoText": "Маанилүү мектептик иш-чараларды өткөрүп жибербөө үчүн календарды караңыз.",
+      "hero.side.pill": "Иш-чаралар календары",
+      "hero.side.badge1": "Профильдик кружоктор жана секциялар",
+      "hero.side.badge2": "Ата-энелер жана окуучуларга колдоо",
+
+      "about.kicker": "Мектеп тууралуу",
+      "about.title": "Салт, ар бир балага көңүл жана заманбап окуу ыкмалары",
+      "about.subtitle": "Чалагыз Иманкулов атындагы мектеп — бул окуучулар базалык билим алып, ой жүгүртүүсүн өнүктүрүп, өлкөнүн тарыхын жана маданиятын урматтаганды үйрөнгөн билим берүү мейкиндиги.",
+      "about.highlight": "Негизги басым — коопсуз атмосфера, күчтүү предмет мугалимдери жана ата-энелер менен ачык диалог.",
+      "about.missionTitle": "Мектептин миссиясы",
+      "about.missionMeta": "Педагогикалык жамааттын милдети",
+      "about.missionPill": "Билим жана тарбия",
+      "about.missionText1": "Ар бир окуучу мектепте өзүн коопсуз сезип, өнүгүү мүмкүнчүлүгүн көрүшү жана анын ийгилиги — мугалимдердин, ата-энелердин жана администрациянын жалпы максаты экенин түшүнүүсү үчүн аракет кылабыз.",
+      "about.missionText2": "Окуу процесси классикалык программа менен бирге заманбап методдорго негизделет: долбоордук иштер, изилдөөчү тапшырмалар, жандуу баарлашууну сактоо менен санарип ресурстарды колдонуу.",
+      "about.stat1Label": "Окуучулар",
+      "about.stat1Value": "400+",
+      "about.stat2Label": "Мугалимдер",
+      "about.stat2Value": "30+",
+      "about.stat3Label": "Кружоктор",
+      "about.stat3Value": "10+",
+      "about.stat4Label": "Профильдер",
+      "about.stat4Value": "Гуманитардык, жаратылыш таануу",
+      "about.stat5Label": "Салттар",
+      "about.stat5Value": "Майрамдар, конкурстар, олимпиадалар",
+      "about.stat6Label": "Өнөктөштөр",
+      "about.stat6Value": "Шаардык колледждер жана ЖОЖдор",
+
+      "news.kicker": "Жаңылыктар",
+      "news.title": "Мектептик жашоодон соңку жаңылыктар",
+      "news.subtitle": "Бул жерде ата-энелер жана окуучулар үчүн билдирүүлөрдү жарыялап, болгон иш-чаралар жана окуучулардын жетишкендиктери тууралуу айтып беребиз.",
+      "news.note": "Бул статикалык версияда жаңылыктарды кошуу үчүн JavaScript бөлүмүндөгү маалыматтарды оңдоңуз.",
+
+      "schedule.kicker": "Расписание",
+      "schedule.title": "Сабактардын мисал расписаниеси",
+      "schedule.subtitle": "Толук системада администратор расписаниени панель аркылуу жаңыртат. Статикалык версияда чыныгы расписаниени чагылдыруу үчүн JS-деги маалыматтарды оңдой аласыз.",
+      "schedule.tabMiddle": "Орто класстар",
+      "schedule.tabSenior": "Жогорку класстар",
+      "schedule.note": "Төмөндө бир параллель үчүн мисал расписание келтирилген. Толук версияда ар бир класс үчүн өзүнчө таблица жасоого болот.",
+      "schedule.point1": "Сабактардын жана танапистердин узактыгына болгон санитардык нормаларды сактоо.",
+      "schedule.point2": "Оор предметтерди жуманын ичинде бир калыпта бөлүштүрүү.",
+      "schedule.point3": "Негизги сабактардан кийин кружокторго жана кошумча сабактарга шарт түзүү.",
+
+      "events.kicker": "Календарь",
+      "events.title": "Жакынкы мектептик иш-чаралар",
+      "events.subtitle": "Календарь ата-энелер жана окуучуларга майрамдарды, жыйындарды, конкурстарды жана каникулдарды алдын ала пландаштырууга жардам берет.",
+      "events.note": "Кеңейтилген версияда Google Calendar же атайын плагин менен интеграция кошсо болот.",
+
+      "gallery.kicker": "Фотоальбом",
+      "gallery.title": "Мектептик жашоодон учурлар",
+      "gallery.subtitle": "Иш-чаралардан, майрамдардан жана окуу процессинен алынган сүрөттөр. Чыныгы долбоордо бул жерге админ-панель аркылуу жүктөлүүчү галерея кошсо болот.",
+      "gallery.note": "Азыр үлгү сүрөттөр колдонулууда. JS маалымат бөлүгүндөгү шилтемелерди өз сүрөттөрүңүзгө алмаштырыңыз.",
+      "gallery.close": "Жабуу",
+
+      "contacts.kicker": "Байланыш",
+      "contacts.title": "Кантип байланышса болот",
+      "contacts.subtitle": "Кабыл алуу, окуу же мектептик жашоо боюнча суроолоруңуз болсо, кабылдамага же администрацияга кайрылсаңыз болот.",
+      "contacts.addressLabel": "Дарек",
+      "contacts.address": "Бишкек шаары, Үлгү көч., 10",
+      "contacts.phoneLabel": "Телефон",
+      "contacts.phone": "+996 (000) 00-00-00",
+      "contacts.emailLabel": "Электрондук почта",
+      "contacts.email": "school@example.kg",
+      "contacts.hoursLabel": "Иштөө убактысы",
+      "contacts.hours": "Дүйш.–Жума: 08:00–18:00",
+      "contacts.mapTitle": "Багыт",
+      "contacts.mapMeta": "Мектеп турак үйлөргө жана коомдук транспорт токтоочу жайларга жакын жайгашкан.",
+      "contacts.mapText": "Бул жерге карта (мисалы, Google Maps же 2ГИС) кошсо болот. Статикалык версияда тексттик түшүндүрмө жана байланыш маалыматтарын калтырабыз.",
+
+      "footer.left": "© {year} Чалагыз Иманкулов атындагы мектеп. Бардык укуктар корголгон.",
+      "footer.privacy": "Купуялуулук саясаты",
+      "footer.developer": "Сайт структурасын көрсөтүү үчүн статикалык демо версия."
+    }
+  };
+
+  let currentLang = "ru";
+
+  function formatFooterYear(str) {
+    const year = new Date().getFullYear();
+    return str.replace("{year}", year);
+  }
+
+  function applyTranslations(lang) {
+    currentLang = lang;
+    const dict = translations[lang] || translations.ru;
+
+    document.documentElement.lang = lang === "ky" ? "ky" : "ru";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const value = dict[key];
+      if (!value) return;
+      if (key === "footer.left") {
+        el.textContent = formatFooterYear(value);
+      } else {
+        el.textContent = value;
+      }
+    });
+
+    document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+    renderNews();
+    renderSchedule();
+    renderEvents();
+    renderMiniCalendar();
+    renderGallery();
+  }
+
+  // --------------------------
+  // РЕНДЕР НОВОСТЕЙ
+  // --------------------------
+
+  function renderNews() {
+    const container = document.getElementById("news-list");
+    container.innerHTML = "";
+    data.news.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "card reveal";
+      card.innerHTML = `
+        <div class="news-date">${formatDate(item.date, currentLang)}</div>
+        <h3 class="news-title">${item.title[currentLang]}</h3>
+        <div class="card-body">${item.excerpt[currentLang]}</div>
+        <div class="news-footer">
+          <span class="pill">${item.category[currentLang]}</span>
+          <span>${timeAgo(item.date, currentLang)}</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // --------------------------
+  // РЕНДЕР РАСПИСАНИЯ
+  // --------------------------
+
+  let currentTrack = "middle";
+
+  function renderSchedule() {
+    const trackData = data.schedule[currentTrack][currentLang];
+    const table = document.getElementById("schedule-table");
+    table.innerHTML = "";
+
+    const thead = document.createElement("thead");
+    const trHead = document.createElement("tr");
+    trackData.days.forEach((d) => {
+      const th = document.createElement("th");
+      th.textContent = d;
+      trHead.appendChild(th);
+    });
+    thead.appendChild(trHead);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    trackData.rows.forEach((row) => {
+      const tr = document.createElement("tr");
+      row.forEach((cell) => {
+        const td = document.createElement("td");
+        td.textContent = cell;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+  }
+
+  // --------------------------
+  // РЕНДЕР СОБЫТИЙ
+  // --------------------------
+
+  function renderEvents() {
+    const container = document.getElementById("events-list");
+    container.innerHTML = "";
+    const sorted = [...data.events].sort(
+      (a, b) => new Date(a.date) - new Date(b.date)
+    );
+
+    sorted.forEach((ev) => {
+      const dateObj = new Date(ev.date);
+      const day = dateObj.getDate();
+      const monthLabel = formatMonthShort(dateObj, currentLang);
+      const wrapper = document.createElement("div");
+      wrapper.className = "event-item";
+      wrapper.innerHTML = `
+        <div class="event-date">
+          <div class="event-date-day">${day}</div>
+          <div class="event-date-month">${monthLabel}</div>
+        </div>
+        <div>
+          <div class="event-body-title">${ev.title[currentLang]}</div>
+          <div class="event-body-meta">${ev.meta[currentLang]}</div>
+          <div class="event-body-tags">
+            ${ev.tags[currentLang].map((t) => `<span class="event-tag">${t}</span>`).join("")}
+          </div>
+        </div>
+      `;
+      container.appendChild(wrapper);
+    });
+  }
+
+  function renderMiniCalendar() {
+    const container = document.getElementById("mini-calendar");
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = today.getMonth();
+
+    const firstDay = new Date(year, month, 1);
+    const startWeekday = firstDay.getDay() || 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const eventsByDay = {};
+    data.events.forEach((ev) => {
+      const d = new Date(ev.date);
+      if (d.getFullYear() === year && d.getMonth() === month) {
+        const day = d.getDate();
+        eventsByDay[day] = true;
+      }
+    });
+
+    const monthName = formatMonthFull(month, currentLang);
+
+    container.innerHTML = `
+      <div class="mini-cal-header">
+        <div class="mini-cal-title">${monthName} ${year}</div>
+      </div>
+      <div class="mini-cal-grid">
+        ${renderWeekdaysHeader(currentLang)}
+        ${renderCalendarCells(startWeekday, daysInMonth, eventsByDay, today, currentLang)}
+      </div>
+    `;
+  }
+
+  function renderWeekdaysHeader(lang) {
+    const ru = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+    const ky = ["Дү", "Ше", "Ша", "Бе", "Жу", "Шм", "Жк"];
+    const arr = lang === "ky" ? ky : ru;
+    return arr
+      .map((w) => `<div class="mini-cal-cell mini-cal-weekday">${w}</div>`)
+      .join("");
+  }
+
+  function renderCalendarCells(startWeekday, daysInMonth, eventsByDay, today, lang) {
+    let html = "";
+    for (let i = 1; i < startWeekday; i++) {
+      html += `<div class="mini-cal-cell"></div>`;
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const isEvent = !!eventsByDay[day];
+      const isToday = day === today.getDate();
+      const classes = ["mini-cal-cell"];
+      if (isEvent) classes.push("is-event");
+      if (isToday) classes.push("is-today");
+      html += `<div class="${classes.join(" ")}">${day}</div>`;
+    }
+    return html;
+  }
+
+  // --------------------------
+  // ГАЛЕРЕЯ / LIGHTBOX
+  // --------------------------
+
+  function renderGallery() {
+    const container = document.getElementById("gallery-grid");
+    container.innerHTML = "";
+    data.gallery.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "gallery-item reveal";
+      div.dataset.index = idx;
+      div.innerHTML = `
+        <img src="${item.src}" alt="${item.caption[currentLang]}" loading="lazy" />
+        <div class="gallery-caption">${item.caption[currentLang]}</div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function setupLightbox() {
+    const grid = document.getElementById("gallery-grid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("lightbox-close");
+
+    grid.addEventListener("click", (e) => {
+      const item = e.target.closest(".gallery-item");
+      if (!item) return;
+      const idx = Number(item.dataset.index);
+      const entry = data.gallery[idx];
+      if (!entry) return;
+      lightboxImg.src = entry.src;
+      lightboxCaption.textContent = entry.caption[currentLang];
+      lightbox.classList.add("is-open");
+    });
+
+    function close() {
+      lightbox.classList.remove("is-open");
+      lightboxImg.src = "";
+      lightboxCaption.textContent = "";
+    }
+
+    closeBtn.addEventListener("click", close);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+  }
+
+  // --------------------------
+  // ДЕКОР: TIMELINE В HERO
+  // --------------------------
+
+  function renderHeroTimeline() {
+    const timeline = document.getElementById("hero-timeline");
+    timeline.innerHTML = "";
+    const items = [
+      {
+        ru: { label: "08:00–10:00", text: "Экскурсии по школе для родителей." },
+        ky: { label: "08:00–10:00", text: "Ата-энелер үчүн мектеп боюнча экскурсиялар." }
+      },
+      {
+        ru: { label: "10:00–11:30", text: "Встречи с администрацией и классными руководителями." },
+        ky: { label: "10:00–11:30", text: "Администрация жана класс жетекчилери менен жолугушуу." }
+      },
+      {
+        ru: { label: "11:30–12:00", text: "Ответы на вопросы, запись на индивидуальные консультации." },
+        ky: { label: "11:30–12:00", text: "Суроолорго жооп берүү, жеке консультацияларга жазылуу." }
+      }
+    ];
+    items.forEach((item) => {
+      const block = document.createElement("div");
+      block.className = "timeline-item";
+      const langBlock = item[currentLang];
+      block.innerHTML = `
+        <div class="timeline-dot"></div>
+        <div class="timeline-text">
+          <strong>${langBlock.label}</strong>
+          <span>${langBlock.text}</span>
+        </div>
+      `;
+      timeline.appendChild(block);
+    });
+  }
+
+  // --------------------------
+  // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДАТ
+  // --------------------------
+
+  function formatDate(dateStr, lang) {
+    const d = new Date(dateStr);
+    const opts = { day: "2-digit", month: "2-digit", year: "numeric" };
+    return d.toLocaleDateString(lang === "ky" ? "ru-RU" : "ru-RU", opts);
+  }
+
+  function timeAgo(dateStr, lang) {
+    const d = new Date(dateStr);
+    const now = new Date();
+    const diff = now - d;
+    const dayMs = 86400000;
+    const days = Math.floor(diff / dayMs);
+    if (days <= 0) {
+      return lang === "ky" ? "Бүгүн" : "Сегодня";
+    }
+    if (days === 1) {
+      return lang === "ky" ? "Кечээ" : "Вчера";
+    }
+    if (days < 7) {
+      return lang === "ky" ? `${days} күн мурун` : `${days} дн. назад`;
+    }
+    const weeks = Math.floor(days / 7);
+    return lang === "ky" ? `${weeks} жума мурун` : `${weeks} нед. назад`;
+  }
+
+  function formatMonthShort(dateObj, lang) {
+    const monthsRu = ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"];
+    const monthsKy = ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"];
+    const arr = lang === "ky" ? monthsKy : monthsRu;
+    return arr[dateObj.getMonth()];
+  }
+
+  function formatMonthFull(monthIndex, lang) {
+    const ru = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+    const ky = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+    return (lang === "ky" ? ky : ru)[monthIndex];
+  }
+
+  // --------------------------
+  // НАВИГАЦИЯ / UI
+  // --------------------------
+
+  function setupNavigation() {
+    const navLinks = document.querySelectorAll(".nav-link, [data-scroll]");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = link.getAttribute("data-scroll");
+        if (!target) return;
+        const el = document.querySelector(target);
+        if (!el) return;
+        const y = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: y, behavior: "smooth" });
+
+        document.querySelectorAll(".nav-link").forEach((lnk) => lnk.classList.remove("is-active"));
+        if (link.classList.contains("nav-link")) {
+          link.classList.add("is-active");
+        }
+
+        document.body.classList.remove("nav-menu-open");
+      });
+    });
+
+    const toggle = document.querySelector(".nav-toggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("nav-menu-open");
+    });
+
+    const toTop = document.getElementById("to-top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        toTop.classList.add("is-visible");
+      } else {
+        toTop.classList.remove("is-visible");
+      }
+    });
+    toTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function setupLangSwitcher() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        applyTranslations(lang);
+        renderHeroTimeline();
+      });
+    });
+  }
+
+  function setupScrollReveal() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  }
+
+  function setupScheduleTabs() {
+    const tabs = document.getElementById("schedule-tabs");
+    tabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".schedule-tab");
+      if (!btn) return;
+      const track = btn.dataset.track;
+      if (!track) return;
+      currentTrack = track;
+      document.querySelectorAll(".schedule-tab").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderSchedule();
+    });
+  }
+
+  // --------------------------
+  // INIT
+  // --------------------------
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setupNavigation();
+    setupLangSwitcher();
+    setupScrollReveal();
+    setupScheduleTabs();
+    setupLightbox();
+    renderHeroTimeline();
+    applyTranslations("ru");
+  });
+</script>
+</body>
+</html>
